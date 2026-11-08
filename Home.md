@@ -37,7 +37,7 @@ For people using Kodo - getting started, features, settings, and troubleshooting
 
 For people building Kodo and its extensions - setup, extension development, plugins, compilers, testing, and pull requests.
 
-→ [[Contributions]]
+→ [Contributions](https://github.com/Kodo-IDE/Kodo/wiki/Contributions)
 
 ---
 
