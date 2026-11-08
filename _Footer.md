@@ -1,0 +1,1 @@
+Kodo is licensed under the [GNU GPL-v3.0](https://github.com/Kodo-IDE/Kodo/blob/main/LICENSE). Extension developers: see the [EXTENSIONS_LICENSE](https://github.com/Kodo-IDE/Kodo/blob/main/EXTENSIONS_LICENSE) in the main repository.
