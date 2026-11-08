@@ -28,4 +28,4 @@ Follow the guided steps to set up the editor and get a walkthrough of features. 
 
 In order to complete the tutorial, you must accept the Privacy Policy and choose to accept or reject the sending of anonymous usage data.
 
-<img width="1446" height="450" alt="Screenshot 2026-11-07 211240" src="https://github.com/user-attachments/assets/30f22789-7a58-4490-aed5-da7c8d4a14b0" />
+<img width="1446" height="400" alt="Screenshot 2026-11-07 211240" src="https://github.com/user-attachments/assets/30f22789-7a58-4490-aed5-da7c8d4a14b0" />
