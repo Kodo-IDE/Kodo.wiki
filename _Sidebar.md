@@ -3,6 +3,7 @@
 
 ### 📖 User Guide
 - [[User-Guide]]
+  - [[Getting-Started|Getting Started With Kodo]]
 
 ### 🤝 Contributions
 - [[Contributions]]
