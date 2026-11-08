@@ -11,7 +11,7 @@ Kodo is developed around having a simple, easy-to-use UI, designed for absolute 
 
 After completing the tutorial, you will be directed to the home screen.
 
-<img width="1919" height="1008" alt="image" src="https://github.com/user-attachments/assets/3a260049-3758-44f6-84eb-abacfa063e72" />
+<img width="800" height="420" alt="Kodo home screen" src="https://github.com/user-attachments/assets/3a260049-3758-44f6-84eb-abacfa063e72" />
 
 **Elements:**
 
@@ -46,7 +46,7 @@ At the bottom, the status bar is visible. On the home screen, this allows you to
 
 Kodo's Marketplace allows you to download `.kox` extensions from our catalogue. 
 
-<img width="1919" height="1007" alt="image" src="https://github.com/user-attachments/assets/3123b9ce-8bb2-47be-9dfe-607ea97af2f3" />
+<img width="800" height="420" alt="Kodo Marketplace" src="https://github.com/user-attachments/assets/3123b9ce-8bb2-47be-9dfe-607ea97af2f3" />
 
 Use the tabs at the top of the screen to navigate between and install the extensions you wish to use.
 
