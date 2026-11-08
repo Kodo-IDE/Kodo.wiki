@@ -22,7 +22,7 @@ Once in the Releases screen, select the release asset appropriate for your syste
 
 When you initially launch Kodo, you'll see the Tutorial.
 
-<img width="1919" height="550" alt="Screenshot 2026-11-07 203805" src="https://github.com/user-attachments/assets/e149f572-ba2c-46b8-835b-f4164057f62b" />
+<img width="1919" height="500" alt="Screenshot 2026-11-07 203805" src="https://github.com/user-attachments/assets/e149f572-ba2c-46b8-835b-f4164057f62b" />
 
 Follow the guided steps to set up the editor and get a walkthrough of features. All settings you set up here can be changed at any time.
 
