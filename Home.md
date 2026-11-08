@@ -43,9 +43,6 @@ For people building Kodo and its extensions - setup, extension development, plug
 
 ## Quick Links
 
-- [[Getting-Started|Getting started with contributing]]
-- [[Extension-Development|Extension development]]
-- [[Testing-and-Pull-Requests|Testing and pull requests]]
 - [Kodo repository](https://github.com/Kodo-IDE/Kodo)
 - [Kodo on Discord](https://discord.gg/cUQ6C88Z9C)
 
