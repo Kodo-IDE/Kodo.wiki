@@ -4,6 +4,7 @@
 ### 📖 User Guide
 - [[User-Guide]]
   - [[Getting-Started|Getting Started With Kodo]]
+  - [[A Walkthrough of Kodo's UI|A Walkthrough of Kodo's UI]]
 
 ### 🤝 Contributions
 - [[Contributions]]
