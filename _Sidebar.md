@@ -4,7 +4,7 @@
 ### 📖 User Guide
 - [[User-Guide]]
   - [[Getting-Started|Getting Started With Kodo]]
-  - [[A Walkthrough of Kodo's UI + Marketplace |A Walkthrough of Kodo's UI + Marketplace]]
+  - [[A Walkthrough of Kodo's UI and Marketplace |A Walkthrough of Kodo's UI and Marketplace]]
 
 ### 🤝 Contributions
 - [[Contributions]]
