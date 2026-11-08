@@ -50,4 +50,12 @@ Kodo's Marketplace allows you to download `.kox` extensions from our catalogue.
 
 Use the tabs at the top of the screen to navigate between and install the extensions you wish to use.
 
-Kodo delivers language support through extensions. Downloading the extension for a particular language
+Kodo delivers language support through extensions. Downloading the extension for a particular language enables syntax highlighting, LSP features, and code completion. Without these, your code file will render and be formatted as plain text.
+
+If a language you wish to use is missing, either a) create an Issue on GitHub requesting the language be added as an extension, or b) make it yourself! Detailed instructions can be found in the Contributions section of this Wiki.
+
+Installed extensions can be uninstalled or updated from the Installed tab. Kodo notifies you if an extension has an update available, or you can set Kodo up to automatically update your extensions.
+
+---
+
+With your extensions downloaded, you're ready to code! See the Editor page for a rundown of how to edit code in Kodo.
