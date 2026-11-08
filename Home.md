@@ -29,13 +29,13 @@ A fresh Kodo install is **15.4%** of VS Code's initial size (i.e. **84.6%** less
 
 ## 📖 User Guide
 
-For people using Kodo — getting started, features, settings, and troubleshooting.
+For people using Kodo - getting started, features, settings, and troubleshooting.
 
 → WIP
 
 ## 🤝 Contributions
 
-For people building Kodo and its extensions — setup, extension development, plugins, compilers, testing, and pull requests.
+For people building Kodo and its extensions - setup, extension development, plugins, compilers, testing, and pull requests.
 
 → [[Contributions]]
 
@@ -51,4 +51,4 @@ For people building Kodo and its extensions — setup, extension development, pl
 
 ---
 
-> **Note:** Kodo's own source code lives in the [Kodo repository](https://github.com/Kodo-IDE/Kodo). This wiki is the single home for contributor documentation — the repo keeps only a short `CONTRIBUTING.md` that points here.
+> **Note:** Kodo's own source code lives in the [Kodo repository](https://github.com/Kodo-IDE/Kodo). This wiki is the single home for contributor documentation - the repo keeps only a short `CONTRIBUTING.md` that points here.
