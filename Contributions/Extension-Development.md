@@ -12,11 +12,11 @@ then covers its area in full.
 
 | You want to add… | Build a… | Guide |
 |---|---|---|
-| Colors, editor appearance, light/dark themes | **Theme extension** | [Theme extensions](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Theme-Extensions) |
-| Syntax highlighting and editor intelligence for a language | **Language extension** | [Language extensions](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Language-Extensions) |
-| Panels, commands, menus, previews, or any host integration | **Plugin** | [Plugins](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Plugins) |
-| A toolchain Kodo can run or build with | **Compiler entry** | [Compilers](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Compilers) |
-| Understanding what goes inside the package | - | [Kodo file format](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Kodo-File-Format) |
+| Colors, editor appearance, light/dark themes | **Theme extension** | [Theme extensions](https://github.com/Kodo-IDE/Kodo/wiki/Theme-Extensions) |
+| Syntax highlighting and editor intelligence for a language | **Language extension** | [Language extensions](https://github.com/Kodo-IDE/Kodo/wiki/Language-Extensions) |
+| Panels, commands, menus, previews, or any host integration | **Plugin** | [Plugins](https://github.com/Kodo-IDE/Kodo/wiki/Plugins) |
+| A toolchain Kodo can run or build with | **Compiler entry** | [Compilers](https://github.com/Kodo-IDE/Kodo/wiki/Compilers) |
+| Understanding what goes inside the package | - | [Kodo file format](https://github.com/Kodo-IDE/Kodo/wiki/Kodo-File-Format) |
 
 Everything is declared with a `type` field in `manifest.json`:
 
@@ -27,7 +27,7 @@ Everything is declared with a `type` field in `manifest.json`:
 | `plugin` | A .NET assembly implementing `IKodoPlugin` |
 
 Compilers are **not** `.kox` extensions. They are separate command-line tools registered in a
-central index. See [Compilers](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Compilers).
+central index. See [Compilers](https://github.com/Kodo-IDE/Kodo/wiki/Compilers).
 
 ---
 
@@ -51,7 +51,7 @@ Guidance on choosing:
 - **Start with Legacy.** If `language.json` gets you highlighting you are happy with, stop there.
   It is pure data, has no build step, and cannot crash the editor.
 - **Use LangRules** for a language nobody has written a server for. You own the parsing, so you own
-  the bugs - see the [honest trade-offs](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Language-Extensions#choosing-an-engine) before
+  the bugs - see the [honest trade-offs](https://github.com/Kodo-IDE/Kodo/wiki/Language-Extensions#choosing-an-engine) before
   committing to it.
 - **Use LSP** whenever a server exists. You write configuration, not a parser, and the server is
   maintained by the language's community.
@@ -61,7 +61,7 @@ Guidance on choosing:
 > a pattern to copy.
 
 Full detail, including every engine's API and worked examples, is in
-[Language extensions](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Language-Extensions).
+[Language extensions](https://github.com/Kodo-IDE/Kodo/wiki/Language-Extensions).
 
 ---
 
@@ -132,11 +132,11 @@ Add `theme.json` beside it:
 ```
 
 Drop the folder into `%LocalAppData%\Kodo\Extensions\`, and it appears in Kodo's theme list
-immediately. That is a working extension. [Theme extensions](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Theme-Extensions) covers every
+immediately. That is a working extension. [Theme extensions](https://github.com/Kodo-IDE/Kodo/wiki/Theme-Extensions) covers every
 supported color key.
 
 A first language extension is nearly as quick - see
-[the Legacy walkthrough](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Language-Extensions#legacy-walkthrough).
+[the Legacy walkthrough](https://github.com/Kodo-IDE/Kodo/wiki/Language-Extensions#legacy-walkthrough).
 
 ---
 
@@ -159,7 +159,7 @@ unzip -l ../my-theme-1.0.0.kox | head   # manifest.json must be at the root
 The `*` / `.` is the important part: it puts `manifest.json` at the archive root rather than
 nesting it inside a folder. Kodo does not search subdirectories.
 
-Full packaging rules and the complete manifest reference: [Kodo file format](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Kodo-File-Format).
+Full packaging rules and the complete manifest reference: [Kodo file format](https://github.com/Kodo-IDE/Kodo/wiki/Kodo-File-Format).
 
 ---
 
@@ -183,14 +183,14 @@ unzip -o Python-Kodo-Extension-v2.1.0.kox -d /tmp/python-ext
 
 ## 7. Before you publish
 
-Read [Testing and pull requests](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Testing-and-Pull-Requests). The short version: install your
+Read [Testing and pull requests](https://github.com/Kodo-IDE/Kodo/wiki/Testing-and-Pull-Requests). The short version: install your
 own package into a clean Kodo profile and use it. A package that only works from your development
 folder is not finished.
 
 To submit to the official marketplace, open a pull request against
 [Kodo-Extensions](https://github.com/Kodo-IDE/Kodo-Extensions) adding your `.kox` to `Extensions/`
 and an entry to the matching index file. See
-[Kodo file format#submitting-to-the-marketplace](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Kodo-File-Format#submitting-to-the-marketplace).
+[Kodo file format#submitting-to-the-marketplace](https://github.com/Kodo-IDE/Kodo/wiki/Kodo-File-Format#submitting-to-the-marketplace).
 
 ---
 
@@ -198,11 +198,11 @@ and an entry to the matching index file. See
 
 | Guide | Covers |
 |---|---|
-| [Kodo file format](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Kodo-File-Format) | `.kox` anatomy, every `manifest.json` field, packaging, marketplace submission |
-| [Language extensions](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Language-Extensions) | Legacy, LangRules, and LSP engines in full |
-| [Theme extensions](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Theme-Extensions) | Every theme color key, multi-theme packages |
-| [Plugins](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Plugins) | `IKodoPlugin`, project setup, lifecycle, debugging |
-| [Compilers](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Compilers) | Registering a run/build toolchain and its resolver |
-| [Testing and pull requests](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Testing-and-Pull-Requests) | checklists, common failures, submitting |
+| [Kodo file format](https://github.com/Kodo-IDE/Kodo/wiki/Kodo-File-Format) | `.kox` anatomy, every `manifest.json` field, packaging, marketplace submission |
+| [Language extensions](https://github.com/Kodo-IDE/Kodo/wiki/Language-Extensions) | Legacy, LangRules, and LSP engines in full |
+| [Theme extensions](https://github.com/Kodo-IDE/Kodo/wiki/Theme-Extensions) | Every theme color key, multi-theme packages |
+| [Plugins](https://github.com/Kodo-IDE/Kodo/wiki/Plugins) | `IKodoPlugin`, project setup, lifecycle, debugging |
+| [Compilers](https://github.com/Kodo-IDE/Kodo/wiki/Compilers) | Registering a run/build toolchain and its resolver |
+| [Testing and pull requests](https://github.com/Kodo-IDE/Kodo/wiki/Testing-and-Pull-Requests) | checklists, common failures, submitting |
 
-For building Kodo itself, see [Getting started](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Getting-Started).
+For building Kodo itself, see [Getting started](https://github.com/Kodo-IDE/Kodo/wiki/Getting-Started).

@@ -31,7 +31,7 @@ Every language package needs a `manifest.json`:
 ```
 
 `extensions` entries **must include the leading dot**. Every other `manifest.json` field is
-covered in [Kodo file format](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Kodo-File-Format).
+covered in [Kodo file format](https://github.com/Kodo-IDE/Kodo/wiki/Kodo-File-Format).
 
 ---
 
@@ -212,7 +212,7 @@ Kodo reads the **`plugin`** field of your `manifest.json` to find the assembly:
 
 This trips people up, so state it plainly: **`plugin` is the field that binds LangRules**, not
 `languagePlugin`. Every shipped LangRules package uses `plugin`. See
-[`plugin` vs `languagePlugin`](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Kodo-File-Format#plugin-vs-languageplugin).
+[`plugin` vs `languagePlugin`](https://github.com/Kodo-IDE/Kodo/wiki/Kodo-File-Format#plugin-vs-languageplugin).
 
 Kodo loads that one assembly and looks for a type implementing `ILangRulesProvider`. The same
 assembly is also scanned for `IKodoPlugin` implementations, so a single DLL can provide both a
@@ -577,7 +577,7 @@ server does the parsing. This is by far the least code and the most correct opti
 available.
 
 All fields live in `manifest.json`. The complete field and alias reference is in
-[Kodo file format#lsp--lsps](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Kodo-File-Format#lsp--lsps); this section covers choosing and
+[Kodo file format#lsp--lsps](https://github.com/Kodo-IDE/Kodo/wiki/Kodo-File-Format#lsp--lsps); this section covers choosing and
 testing one.
 
 ### Minimal configuration
@@ -771,8 +771,8 @@ log file.
 
 ## Related guides
 
-- [Kodo file format](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Kodo-File-Format) - every `manifest.json` field, packaging, marketplace
-- [Theme extensions](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Theme-Extensions) - syntax colors can be overridden per theme
-- [Plugins](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Plugins) - add host UI to a language package
-- [Compilers](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Compilers) - run and build the language
-- [Extension development](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Extension-Development) - which kind of extension to build
+- [Kodo file format](https://github.com/Kodo-IDE/Kodo/wiki/Kodo-File-Format) - every `manifest.json` field, packaging, marketplace
+- [Theme extensions](https://github.com/Kodo-IDE/Kodo/wiki/Theme-Extensions) - syntax colors can be overridden per theme
+- [Plugins](https://github.com/Kodo-IDE/Kodo/wiki/Plugins) - add host UI to a language package
+- [Compilers](https://github.com/Kodo-IDE/Kodo/wiki/Compilers) - run and build the language
+- [Extension development](https://github.com/Kodo-IDE/Kodo/wiki/Extension-Development) - which kind of extension to build

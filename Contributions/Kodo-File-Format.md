@@ -135,7 +135,7 @@ error but has no effect, so a typo fails silently. Do not add overrides speculat
 
 Declares commands Kodo runs against the active file **to produce diagnostics** (the sole consumer
 is the external-tools diagnostics pass). This is not a Run/Build menu - for that, see
-[Compilers](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Compilers).
+[Compilers](https://github.com/Kodo-IDE/Kodo/wiki/Compilers).
 
 ```json
 "externalTools": [
@@ -175,7 +175,7 @@ on stderr or stdout is the convention; `file:line:col`, Python tracebacks, and J
 diagnostics are also recognized.
 
 > For a whole toolchain Kodo should *install* - a compiler, a runtime - see
-> [Compilers](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Compilers). That is a different mechanism with a central index.
+> [Compilers](https://github.com/Kodo-IDE/Kodo/wiki/Compilers). That is a different mechanism with a central index.
 
 ### `lsp` / `lsps`
 
@@ -314,7 +314,7 @@ Kodo is running.
 To develop iteratively, work in a folder instead of a `.kox` - Kodo accepts an unpacked directory
 with `manifest.json` at its root and picks it up without a restart. In-place edits to the JSON are
 **not** watched, so use the Extensions page's refresh button or restart Kodo after changing a file in
-place. See [where extensions live](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Extension-Development#3-where-extensions-live).
+place. See [where extensions live](https://github.com/Kodo-IDE/Kodo/wiki/Extension-Development#3-where-extensions-live).
 
 **Never write directly into `PluginCache` or the compilers directory.** Use Kodo's own
 install/update flow so versions, cleanup, and permissions stay consistent.
@@ -335,7 +335,7 @@ Open a pull request against it containing:
 |---|---|
 | `Indexs/ExtensionsIndex.json` | `language` and `theme` packages |
 | `Indexs/PluginsIndex.json` | `plugin` packages |
-| `Indexs/CompilerIndex.json` | Compilers - see [Compilers](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Compilers) |
+| `Indexs/CompilerIndex.json` | Compilers - see [Compilers](https://github.com/Kodo-IDE/Kodo/wiki/Compilers) |
 
 Each index file is an object with a single array key: `extensions`, `plugins`, or `compilers`.
 
@@ -383,8 +383,8 @@ from the index, not from inside your package.
 
 ## Related guides
 
-- [Extension development](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Extension-Development) - which kind of extension to build
-- [Language extensions](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Language-Extensions) - language engines in full
-- [Theme extensions](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Theme-Extensions) - every theme color key
-- [Plugins](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Plugins) - writing an `IKodoPlugin`
-- [Compilers](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Compilers) - registering a run/build toolchain
+- [Extension development](https://github.com/Kodo-IDE/Kodo/wiki/Extension-Development) - which kind of extension to build
+- [Language extensions](https://github.com/Kodo-IDE/Kodo/wiki/Language-Extensions) - language engines in full
+- [Theme extensions](https://github.com/Kodo-IDE/Kodo/wiki/Theme-Extensions) - every theme color key
+- [Plugins](https://github.com/Kodo-IDE/Kodo/wiki/Plugins) - writing an `IKodoPlugin`
+- [Compilers](https://github.com/Kodo-IDE/Kodo/wiki/Compilers) - registering a run/build toolchain

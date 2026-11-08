@@ -94,5 +94,5 @@ Jump into the [Discord](https://discord.gg/cUQ6C88Z9C), we're always here to hel
 ## Further reading
 
 - [Contributions index](https://github.com/Kodo-IDE/Kodo/wiki/Contributions)
-- [Extension development](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Extension-Development)
-- [Testing and pull requests](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Testing-and-Pull-Requests)
+- [Extension development](https://github.com/Kodo-IDE/Kodo/wiki/Extension-Development)
+- [Testing and pull requests](https://github.com/Kodo-IDE/Kodo/wiki/Testing-and-Pull-Requests)

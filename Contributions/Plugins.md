@@ -7,7 +7,7 @@ Shipped examples: **HelloWorld** and **TemplatePlugin** in
 [Kodo-Extension-Template](https://github.com/Kodo-IDE/Kodo-Extension-Template).
 
 > If you are adding syntax, completions, diagnostics, or navigation, you want a
-> [language extension](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Language-Extensions), not a plugin. Keep parsing out of plugins.
+> [language extension](https://github.com/Kodo-IDE/Kodo/wiki/Language-Extensions), not a plugin. Keep parsing out of plugins.
 
 ---
 
@@ -277,7 +277,7 @@ without giving up the language engine. Name the assembly in `languagePlugin`:
 `languagePlugin` uses the identical `IKodoPlugin` lifecycle. The distinction is organizational:
 `plugin` is the assembly Kodo treats as the package's primary code, `languagePlugin` is an extra
 plugin shipped alongside a language. See
-[`plugin` vs `languagePlugin`](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Kodo-File-Format#plugin-vs-languageplugin).
+[`plugin` vs `languagePlugin`](https://github.com/Kodo-IDE/Kodo/wiki/Kodo-File-Format#plugin-vs-languageplugin).
 
 Notes:
 - The `plugin` assembly is **also** tried as a LangRules provider - a plugin DLL containing a
@@ -333,7 +333,7 @@ conflicts.
 
 To submit to the marketplace, add the `.kox` to `Extensions/` and an entry to
 `Indexs/PluginsIndex.json` in [Kodo-Extensions](https://github.com/Kodo-IDE/Kodo-Extensions). See
-[Kodo file format#submitting-to-the-marketplace](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Kodo-File-Format#submitting-to-the-marketplace).
+[Kodo file format#submitting-to-the-marketplace](https://github.com/Kodo-IDE/Kodo/wiki/Kodo-File-Format#submitting-to-the-marketplace).
 
 ---
 
@@ -369,6 +369,6 @@ Kodo's verbose logging setting does not capture plugin loader output.
 
 ## Related guides
 
-- [Extension development](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Extension-Development) - which kind of extension to build
-- [Kodo file format](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Kodo-File-Format) - manifest fields, packaging, marketplace
-- [Language extensions](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Language-Extensions) - the `languagePlugin` field in context
+- [Extension development](https://github.com/Kodo-IDE/Kodo/wiki/Extension-Development) - which kind of extension to build
+- [Kodo file format](https://github.com/Kodo-IDE/Kodo/wiki/Kodo-File-Format) - manifest fields, packaging, marketplace
+- [Language extensions](https://github.com/Kodo-IDE/Kodo/wiki/Language-Extensions) - the `languagePlugin` field in context

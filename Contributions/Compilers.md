@@ -20,7 +20,7 @@ Use **`externalTools`** when you are writing a language extension and want to of
 using a tool the user already has. Use a **compiler entry** when the toolchain is substantial
 enough that Kodo should manage its installation and version.
 
-See [`externalTools`](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Kodo-File-Format#externaltools) for the extension-side mechanism.
+See [`externalTools`](https://github.com/Kodo-IDE/Kodo/wiki/Kodo-File-Format#externaltools) for the extension-side mechanism.
 
 ---
 
@@ -96,7 +96,7 @@ See [`externalTools`](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Kodo-F
 > owning project file is resolved from the manifest. A compiler entry that writes `{project}` gets that
 > literal text in its command - use `{folder}` if you need the directory, and let the tool discover the
 > project itself from there. See
-> [`externalTools`](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Kodo-File-Format#externaltools) for the extension-side placeholder set.
+> [`externalTools`](https://github.com/Kodo-IDE/Kodo/wiki/Kodo-File-Format#externaltools) for the extension-side placeholder set.
 
 ---
 
@@ -280,6 +280,6 @@ nothing fails loudly. Work through this in order:
 
 ## Related guides
 
-- [Extension development](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Extension-Development) - which kind of extension to build
-- [Kodo file format](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Kodo-File-Format#externaltools) - `externalTools` on a language extension
-- [Language extensions](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Language-Extensions) - the `languageExtensions` a compiler pairs with
+- [Extension development](https://github.com/Kodo-IDE/Kodo/wiki/Extension-Development) - which kind of extension to build
+- [Kodo file format](https://github.com/Kodo-IDE/Kodo/wiki/Kodo-File-Format#externaltools) - `externalTools` on a language extension
+- [Language extensions](https://github.com/Kodo-IDE/Kodo/wiki/Language-Extensions) - the `languageExtensions` a compiler pairs with

@@ -102,7 +102,7 @@ Omitted color keys fall back to Kodo's built-in dark constants (`#000000`, `#0E0
 
 **Syntax colors are not themed here.** Editor token colors come from the *language* extension's
 `colorTokens` or from the server. See
-[Language extensions](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Language-Extensions). A theme sets the editor's background and text,
+[Language extensions](https://github.com/Kodo-IDE/Kodo/wiki/Language-Extensions). A theme sets the editor's background and text,
 not the syntax palette.
 
 ---
@@ -160,7 +160,7 @@ Rename-Item .\my-theme-1.0.0.zip .\my-theme-1.0.0.kox
 ```
 
 `manifest.json` should sit at the archive root (Kodo also tolerates a nested copy). See
-[Kodo file format](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Kodo-File-Format#4-packaging).
+[Kodo file format](https://github.com/Kodo-IDE/Kodo/wiki/Kodo-File-Format#4-packaging).
 
 ---
 
@@ -199,6 +199,6 @@ illegible while everything else looks correct.
 
 ## Related guides
 
-- [Extension development](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Extension-Development) - which kind of extension to build
-- [Kodo file format](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Kodo-File-Format) - manifest fields and packaging
-- [Language extensions](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Language-Extensions) - syntax colors come from the language, not the theme
+- [Extension development](https://github.com/Kodo-IDE/Kodo/wiki/Extension-Development) - which kind of extension to build
+- [Kodo file format](https://github.com/Kodo-IDE/Kodo/wiki/Kodo-File-Format) - manifest fields and packaging
+- [Language extensions](https://github.com/Kodo-IDE/Kodo/wiki/Language-Extensions) - syntax colors come from the language, not the theme

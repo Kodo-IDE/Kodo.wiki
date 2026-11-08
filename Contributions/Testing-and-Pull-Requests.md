@@ -107,7 +107,7 @@ Explain:
 Include screenshots for anything visual.
 
 If your change alters a contract or adds a manifest field, update the relevant guide in the same
-pull request - see [Extension development](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Extension-Development).
+pull request - see [Extension development](https://github.com/Kodo-IDE/Kodo/wiki/Extension-Development).
 
 ---
 
@@ -121,7 +121,7 @@ Open a pull request against
    `Indexs/PluginsIndex.json` for plugins, `Indexs/CompilerIndex.json` for compilers.
 
 Full details, including required fields and the `os`/`arch` gating, are in
-[Kodo file format#submitting-to-the-marketplace](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Kodo-File-Format#submitting-to-the-marketplace).
+[Kodo file format#submitting-to-the-marketplace](https://github.com/Kodo-IDE/Kodo/wiki/Kodo-File-Format#submitting-to-the-marketplace).
 
 ---
 
@@ -145,5 +145,5 @@ Full details, including required fields and the `os`/`arch` gating, are in
 
 ## Related guides
 
-- [Extension development](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Extension-Development) - the complete documentation index
-- [Kodo file format](https://github.com/Kodo-IDE/Kodo/wiki/Contributions/Kodo-File-Format) - manifest reference and packaging
+- [Extension development](https://github.com/Kodo-IDE/Kodo/wiki/Extension-Development) - the complete documentation index
+- [Kodo file format](https://github.com/Kodo-IDE/Kodo/wiki/Kodo-File-Format) - manifest reference and packaging
