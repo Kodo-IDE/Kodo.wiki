@@ -12,7 +12,7 @@ We ship each Kodo release with `.exe`, `.tar.gz`, `.deb`, and `.AppImage` assets
 
 From the repo homepage, find the Releases section (fig. A) or go to [this link](https://github.com/Kodo-IDE/Kodo/releases/latest).
 
-<img width="1298" height="790" alt="image" src="https://github.com/user-attachments/assets/0a8c5184-bfb2-4976-858c-4e9816fadfc1" />
+<img width="1298" height="600" alt="image" src="https://github.com/user-attachments/assets/0a8c5184-bfb2-4976-858c-4e9816fadfc1" />
 
 Once in the Releases screen, select the release asset appropriate for your system's OS and architecture. Download the asset and follow the provided prompts to install Kodo.
 
