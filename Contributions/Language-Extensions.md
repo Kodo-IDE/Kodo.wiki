@@ -26,7 +26,10 @@ Every language package needs a `manifest.json`:
   "type": "language",
   "author": "Your Name",
   "description": "Support for MyLang files.",
-  "extensions": [".myl"]
+  "extensions": [".myl"],
+  "langRulesOptions": {
+    "warnOnImplicitVariables": "true"
+  }
 }
 ```
 
@@ -45,8 +48,8 @@ file.
 - and no language server exists for your language. Be honest about the cost before you start:
 
 - You are writing a parser. Every edge case in the language is your problem.
-- Your code runs in Kodo's process. An infinite loop or runaway allocation in a provider will hang
-  or crash the editor for the user.
+- Diagnostics run in Kodo's isolated Insight worker and receive cancellation. Other provider
+  capabilities may run in Kodo's process; keep every method bounded and avoid blocking I/O.
 - You must handle incomplete input gracefully. Users type half a token constantly; every method
   will be called on broken code, on every keystroke.
 - Nothing validates your output. A range outside the document, or a start/length pair that
@@ -98,6 +101,69 @@ Extensions page's refresh button, or restart Kodo, to see colour edits.
 ### `language.json` reference
 
 Every field is optional.
+
+**Profile scope and Explorer icons**
+
+| Field | Type | Meaning |
+|---|---|---|
+| `extensions` | string[] | Optional file extensions scoped to this profile. A non-empty list applies this profile only to those extensions; when empty or omitted, the profile merges into the base profile and its file icon settings use the manifest's `extensions`. |
+| `fileIcon` | string | Optional text label for files handled by this profile, shown in Explorer's text-based file icon style. |
+| `fileIcons` | object | Optional extension-to-label map. A matching entry overrides `fileIcon` for that extension. |
+
+Icon labels may contain up to 10 letters, digits, `+`, `#`, or `-`. Extensions are written with a leading dot. For example:
+
+```json
+{
+  "extensions": [".myl", ".mylh"],
+  "fileIcon": "MYL",
+  "fileIcons": {
+    ".myl": "MYL",
+    ".mylh": "MYLH"
+  }
+}
+```
+
+When a profile has both settings, a matching `fileIcons` entry takes precedence over `fileIcon`. An invalid chosen label is ignored, and Kodo uses its built-in project, filename, and extension icon rules instead.
+
+### Explorer icons built into Kodo
+
+Explorer uses compact text labels rather than per-extension image files. Extensions can add labels
+for their claimed file types with `fileIcon` and `fileIcons` above. Kodo also recognizes common
+project markers, repository files, and directory roles without depending on a language extension
+or language server.
+
+Project marker files keep their own identity: for example, `.csproj`/`.sln` show .NET labels,
+`Cargo.toml` shows `CARGO`, `go.mod` shows `GO`, `package.json` shows `NPM`, and `CMakeLists.txt`
+shows `CMAKE`. Supported project markers include `.csproj`, `.fsproj`, `.vbproj`, `.sln`, `.slnx`,
+`Cargo.toml`, `go.mod`, `package.json`, `deno.json`/`.jsonc`, Maven and Gradle build files,
+`CMakeLists.txt`, Makefiles, `.vcxproj`, `.xcodeproj`, Python project files, `Package.swift`,
+`pubspec.yaml`, `composer.json`, `Gemfile`, `mix.exs`, `stack.yaml`, and `*.cabal`.
+
+The folder containing one project family gets a short family label (such as `NET`, `RUST`, `GO`,
+`NODE`, or `PY`). A folder with markers from multiple families gets the neutral `PRJ` label; Kodo
+does not label every file in a mixed-language repository as if it belonged to one language.
+Project detection checks the folder's immediate entries, and cached results are invalidated when
+filesystem changes arrive.
+
+Common repository and documentation files also have named labels. This includes Git dotfiles such
+as `.gitignore`, `.gitattributes`, `.gitmodules`, `.gitkeep`, `.gitconfig`, `.git-blame-ignore-revs`,
+and `.mailmap`; license/copyright/notice files; README files (including `README.md`); changelog,
+contributing, security, code-of-conduct, authors/contributors, support, and roadmap documents; and
+common lockfiles and tool configuration files. README variants use `RMD` rather than the generic
+Markdown label.
+
+Directory labels describe common roles, including source, tests, docs, assets, configuration,
+build output, dependencies, generated files, temporary files, caches, virtual environments, Git,
+and CI configuration. Names such as `bin`, `obj`, `target`, `dist`, `build`, `out`, `release`, and
+`artifacts` receive build-output labels; `generated`/`gen` receive a generated label. These are
+name-based Explorer cues, not a claim that Kodo has inspected every file or will exclude the folder
+from search, indexing, or version control.
+
+For extension authors, use `fileIcon` for one label shared by the profile's extensions, and
+`fileIcons` when particular extensions need different labels. Keep labels short (up to ten
+letters/digits plus `+`, `#`, or `-`) so they fit the existing Explorer icon style. Built-in
+project-marker and filename-specific labels (such as README and LICENSE) take precedence; profile
+icons are considered for other matching extensions before the generic file icon fallback.
 
 **Token lists** - each is an array of strings, matched on word boundaries, so `"int"` will not
 match inside `"integer"`.
@@ -218,6 +284,122 @@ Kodo loads that one assembly and looks for a type implementing `ILangRulesProvid
 assembly is also scanned for `IKodoPlugin` implementations, so a single DLL can provide both a
 LangRules engine and host UI integration.
 
+### v2.3 document and workspace analysis
+
+For new providers, implement `AnalyzeSyntaxAsync` and `AnalyzeSemanticsAsync`. They receive a
+`LangRulesDocumentContext` and a `CancellationToken`. The interface keeps the original synchronous
+`AnalyzeSyntax(string)` and `AnalyzeSemantics(string)` methods for compatibility; the default async
+methods call those old methods, so existing providers continue to work. New providers can use async
+I/O when appropriate, but should prefer in-memory analysis and check cancellation in long loops.
+
+`LangRulesDocumentContext` contains:
+
+| Property | Meaning |
+|---|---|
+| `Uri` | Stable document URI (`file:` URI for saved files, `untitled:` otherwise). |
+| `FilePath` | Full path for saved files, empty for untitled documents. |
+| `LanguageId` | Loaded language extension id, or the file extension when no id is available. |
+| `Version` | Editor snapshot version. Use it to key per-document caches; do not apply results to a newer version. |
+| `Text` | Exact source snapshot being analyzed. All diagnostic ranges index this string. |
+| `WorkspaceRoot` | Open workspace directory, when one exists. |
+| `Configuration` | String options from manifest `langRulesOptions`. |
+
+Kodo builds a `LangRulesWorkspaceContext` from that root, the current document, and open documents
+inside the workspace. It currently supplies at most 128 open documents and 2 MB of text; sibling
+documents larger than 250 KB are omitted. The current document is always first. The snapshot may
+contain more than one language, so check each document's `LanguageId`. Closed files are not included;
+`WorkspaceRoot` is supplied so providers can discover project configuration when it is useful.
+
+Override `AnalyzeWorkspaceAsync` for checks that need declarations across open files. Return
+`LangRuleWorkspaceDiagnostic` values with the target document's exact `Uri`; Kodo routes each result
+to that document's diagnostics. The method runs as each open document is analyzed, so keep the scan
+bounded, check cancellation, and avoid rescanning large parts of disk on every request.
+
+```csharp
+public Task<IReadOnlyList<LangRuleWorkspaceDiagnostic>> AnalyzeWorkspaceAsync(
+    LangRulesWorkspaceContext workspace,
+    CancellationToken cancellationToken)
+{
+    cancellationToken.ThrowIfCancellationRequested();
+    var results = new List<LangRuleWorkspaceDiagnostic>();
+    foreach (var document in workspace.Documents)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var markerOffset = document.Text.IndexOf("TODO", StringComparison.Ordinal);
+        if (markerOffset >= 0)
+        {
+            var diagnostic = new LangRuleDiagnostic(
+                markerOffset, 4, "Remove this TODO before release.",
+                "hint", "MY100", "MyLang");
+            results.Add(new LangRuleWorkspaceDiagnostic(document.Uri, diagnostic));
+        }
+    }
+    return Task.FromResult<IReadOnlyList<LangRuleWorkspaceDiagnostic>>(results);
+}
+```
+
+`langRulesOptions` is an optional manifest object whose **string** values are passed unchanged to
+both document and workspace contexts. Kodo does not assign meaning to the keys; the extension owns
+their names and defaults. For example:
+
+```json
+"langRulesOptions": {
+  "warnOnImplicitVariables": "true",
+  "maxWorkspaceFiles": "80"
+}
+```
+
+### Diagnostic model and ranges
+
+`LangRuleDiagnostic` keeps the original constructor:
+`(Start, Length, Message, Severity, Code, Source)`. The range is a zero-based UTF-16 offset and
+length into the exact document text. A zero-length range is valid, including at end-of-file, for
+missing-token diagnostics. Keep `Start` between `0` and `Text.Length`; Kodo clips a length that runs
+past the end of the document.
+
+| Property | Use |
+|---|---|
+| `Severity` | `error`, `warning`, `info`, or `hint` (`fatal` and `critical` map to `error`). |
+| `Code` | Stable diagnostic identifier, such as `MY001`; code actions can match it. |
+| `Source` | Short provider or analyzer name shown with the diagnostic. |
+| `CodeDescriptionUri` | Optional help page URL for the diagnostic code. |
+| `Tags` | `LangRuleDiagnosticTag.Unnecessary` or `.Deprecated`; shown in diagnostic details. |
+| `RelatedInformation` | Other document URI, UTF-16 start/length, and explanation. Kodo shows up to three related locations in the diagnostic details. |
+| `Data` | Optional explanatory text shown in diagnostic details. |
+
+Kodo displays the message and severity as the diagnostic, and shows source, code, tags, related
+locations, code-description URL, and `Data` in its diagnostic details popup. A provider exception is
+logged and returned as a `KODO-LANGRULES-FAILURE` warning with an extension diagnostic log hint;
+`OperationCanceledException` is treated as normal cancellation. The analysis runs in Kodo's isolated
+Insight worker, and the host rejects stale results after the document changes.
+
+### Diagnostic-aware code actions
+
+The new `GetCodeActionsAsync(LangRulesCodeActionContext, CancellationToken)` method receives the
+document snapshot, caret offset, and diagnostics at the caret or on its line. Use their `Code` values
+to offer targeted fixes. Its default implementation calls the original `GetCodeActions(string,
+int)` method for compatibility.
+
+```csharp
+public Task<IReadOnlyList<LangRuleCodeAction>> GetCodeActionsAsync(
+    LangRulesCodeActionContext context,
+    CancellationToken cancellationToken)
+{
+    cancellationToken.ThrowIfCancellationRequested();
+    var actions = context.Diagnostics
+        .Where(diagnostic => diagnostic.Code == "MY010")
+        .Select(diagnostic => new LangRuleCodeAction(
+            "Replace with 'print'", "quickfix", diagnostic.Start, diagnostic.Length,
+            "print", diagnostic.Code))
+        .ToArray();
+    return Task.FromResult<IReadOnlyList<LangRuleCodeAction>>(actions);
+}
+```
+
+Current local code actions replace one range in the active document. They are discarded if the
+document or caret changes while the action is being prepared. Only return safe edits for the
+diagnostic and range you received.
+
 > **Development note:** the LangRules assembly is loaded into a **collectible**
 > `AssemblyLoadContext` that unloads on reload, so a rebuilt DLL picks up without a restart -
 > but run the reload test (reload several times, watch memory) because a leaked context shows
@@ -283,23 +465,21 @@ public LangRulesProviderInfo Info { get; } = new(
 |---|---|---|
 | `Tokens` | Syntax coloring | `Tokenize` |
 | `Symbols` | Declaration discovery (not an outline) | `AnalyzeSymbols` |
-| `Diagnostics` | Syntax errors | `AnalyzeSyntax` |
-| `SemanticAnalysis` | Semantic errors | `AnalyzeSemantics` |
+| `Diagnostics` | Syntax and workspace diagnostics | `AnalyzeSyntaxAsync` or `AnalyzeSyntax`; optionally `AnalyzeWorkspaceAsync` |
+| `SemanticAnalysis` | Semantic errors | `AnalyzeSemanticsAsync` or `AnalyzeSemantics` |
 | `Completions` | Suggestions | `GetCompletions` |
 | `Definition` | Go to definition | `FindDefinition` |
 | `References` | Find references | `FindReferences` |
 | `Hover` | Information tooltip | `GetHover` |
 | `SignatureHelp` | Parameter help | `GetSignatureHelp` |
-| `CodeActions` | Quick fixes | `GetCodeActions` |
+| `CodeActions` | Quick fixes | `GetCodeActionsAsync` or `GetCodeActions` |
 | `Formatting` | Document formatting | `FormatDocument` |
 | `EmbeddedRegions` | Nested languages | `GetEmbeddedRegions` |
 
-Every method on the interface has a **default implementation** that returns empty or `null`, so Kodo
-offers a feature only when your type actually overrides the matching method - an unoverridden member
-is never advertised.
-
-Every method on the interface has a **default implementation** that returns empty or `null`. You
-only override what you claim. `None` means no optional feature.
+Every method on the interface has a **default implementation** that returns an empty value or
+`null`, so existing providers stay source-compatible. Kodo advertises capabilities from the
+methods your type actually overrides; `Info.Capabilities` is descriptive and should still match
+what you provide. `None` means no optional feature.
 
 Add one flag at a time, and only after the matching method works on incomplete input.
 
@@ -340,6 +520,8 @@ new LangRuleEmbeddedRegion(LanguageId, Start, Length)
 ```csharp
 using System;
 using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
 using Kodo;
 
 namespace MyLangKodoExtension;
@@ -354,18 +536,25 @@ public sealed class MyLangProvider : ILangRulesProvider
 
     public IReadOnlyList<LangRuleToken> Tokenize(string code) => Array.Empty<LangRuleToken>();
 
-    public IReadOnlyList<LangRuleDiagnostic> AnalyzeSyntax(string code)
+    public Task<IReadOnlyList<LangRuleDiagnostic>> AnalyzeSyntaxAsync(
+        LangRulesDocumentContext document,
+        CancellationToken cancellationToken)
     {
         var result = new List<LangRuleDiagnostic>();
         var open = 0;
-        foreach (var c in code) { if (c == '(') open++; else if (c == ')') open--; }
+        foreach (var c in document.Text)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (c == '(') open++;
+            else if (c == ')') open--;
+        }
 
         if (open > 0)
             result.Add(new LangRuleDiagnostic(
-                Math.Max(0, code.Length - 1), 1,
+                document.Text.Length, 0,
                 "A closing parenthesis is missing.", "error", "MY001", "MyLang"));
 
-        return result;
+        return Task.FromResult<IReadOnlyList<LangRuleDiagnostic>>(result);
     }
 
     public IReadOnlyList<string> GetCompletions(string code, int offset, string prefix)
@@ -545,6 +734,30 @@ provider is never called. For new work, ship only `ILangRulesProvider`.
 
 Capabilities are **derived automatically** for the static-class form from which methods were
 found, so there is nothing to declare. With `ILangRulesProvider` you declare them yourself.
+
+### Verifying your provider with the conformance tool
+
+Kodo-Extension-Template ships a dependency-free console tool at `Tools/LangRules.Conformance`
+that loads your compiled `ILangRulesProvider` and checks it against fixture files: syntax and
+semantic diagnostic ranges, workspace diagnostic URIs and ranges (including related locations),
+code action ranges, and cancellation of all four async analysis methods.
+
+Build Kodo and your provider in Release first, then run it from the template root:
+
+```powershell
+dotnet build ..\Kodo\Kodo\Source\Kodo.csproj -c Release
+dotnet build Examples\Language-LangRules-Basic\LangRules.csproj -c Release
+dotnet run --project Tools\LangRules.Conformance -- `
+    Examples\Language-LangRules-Basic\LangRules.dll -- `
+    Tools\LangRules.Conformance\Fixtures\first.myl `
+    Tools\LangRules.Conformance\Fixtures\second.myl
+```
+
+For another provider, pass your DLL and fixture files for that language. The fixtures are treated
+as open documents in one workspace; their parent directory becomes the workspace root. Include
+empty, malformed, Unicode, and boundary cases when those are relevant to the language. The tool
+checks the provider contract, not Kodo's editor integration - still exercise rapid edits in Kodo
+and confirm stale results are discarded before installing your package.
 
 ### Packaging a LangRules extension
 

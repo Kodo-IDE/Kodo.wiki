@@ -31,14 +31,15 @@ central index. See [Compilers](https://github.com/Kodo-IDE/Kodo/wiki/Compilers).
 
 ---
 
-## 2. Language extensions: pick one engine
+## 2. Language extensions: choose an engine for each capability
 
 A language extension always does two things:
 
 1. **Claims file extensions** - so Kodo knows that `.myl` is a MyLang file.
 2. **Provides an engine** - so Kodo knows what to do with it.
 
-Pick exactly one engine:
+Pick an engine for the capabilities you need. `language.json` can provide base highlighting alongside
+either LangRules or LSP; avoid implementing the same capability in more than one place.
 
 | Engine | Use it when | You write | Server needed? |
 |---|---|---|---|
@@ -56,9 +57,9 @@ Guidance on choosing:
 - **Use LSP** whenever a server exists. You write configuration, not a parser, and the server is
   maintained by the language's community.
 
-> The three engines are alternatives, not layers. Build one. If you are following an existing
-> package that does more than one, that is a historical artifact of how that language grew up, not
-> a pattern to copy.
+> Legacy, LangRules, and LSP can coexist in one package when they handle different concerns (for
+> example, `language.json` for token colors and LSP for diagnostics). Keep one clear source of truth
+> for each capability so duplicate diagnostics or token colors do not compete.
 
 Full detail, including every engine's API and worked examples, is in
 [Language extensions](https://github.com/Kodo-IDE/Kodo/wiki/Language-Extensions).
@@ -171,7 +172,8 @@ Real, complete packages live in two sibling repositories:
   Contains 29 shipped `.kox` files covering every type: theme packs, Legacy-only packages (Shine,
   HolyC), LangRules packages (Python, Rust, TOML…), LSP packages, and the marketplace index files.
 - **[Kodo-Extension-Template](https://github.com/Kodo-IDE/Kodo-Extension-Template)** - small,
-  deliberately minimal examples of each type, plus two example plugins. Start here.
+  deliberately minimal examples of each type, plus two example plugins and a reusable
+  `LangRules.Conformance` tool that validates a provider against fixture files. Start here.
 
 Reading a real package is the fastest way to learn. Any `.kox` is a ZIP:
 

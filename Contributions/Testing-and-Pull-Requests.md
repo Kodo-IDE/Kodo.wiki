@@ -48,6 +48,12 @@ Users type constantly, and they type broken code. Every one of these is a case y
 
 For plugins and themes, additionally test **startup, reload, clean installation, and shutdown**.
 
+For LangRules providers, run the **conformance tool** first:
+[`Tools/LangRules.Conformance`](https://github.com/Kodo-IDE/Kodo-Extension-Template/tree/master/Tools/LangRules.Conformance)
+in Kodo-Extension-Template loads your compiled provider and checks diagnostic ranges, workspace
+URIs, code action ranges, and cancellation against fixture files. See
+[Language extensions - Verifying your provider](https://github.com/Kodo-IDE/Kodo/wiki/Language-Extensions#verifying-your-provider-with-the-conformance-tool).
+
 ---
 
 ## 3. Install-test the real package

@@ -73,6 +73,7 @@ marketplace `iconUrl`, when set and fetchable, replaces the local icon.
 | `plugin` | string | LangRules / plugin | **Filename of the assembly to load.** For a LangRules package this is your rules assembly; for a plugin package, your plugin. |
 | `languagePlugin` | string | optional | A *second* assembly, loaded with the same `IKodoPlugin` lifecycle. See [`plugin` vs `languagePlugin`](#plugin-vs-languageplugin). |
 | `dependencies` | string[] | optional | IDs of packages that must be installed first. **Only honored from the marketplace index entry** - a manifest `dependencies` field is parsed but never consulted during install or load. |
+| `langRulesOptions` | object | optional | String-valued options passed to `ILangRulesProvider` analysis contexts. Kodo does not interpret these keys. |
 | `enableSemanticDiagnostics` | bool | optional | `true` opts this language into Kodo's semantic diagnostics pass. Leave unset unless you have tested it. |
 | `overrides` | object | optional | Turns named Kodo features on or off for this language. See [`overrides`](#overrides). |
 | `externalTools` | object[] | optional | Run/build tools associated with this language. See [`externalTools`](#externaltools). |
@@ -82,7 +83,8 @@ marketplace `iconUrl`, when set and fetchable, replaces the local icon.
 
 Missing fields default to `""`, `[]`, or `null`. A malformed JSON document (or a non-array
 `extensions`/`dependencies`) drops the whole package with a per-package load error - individual
-LSP entries are the only values skipped-and-logged rather than failing the package.
+LSP entries are the only values skipped-and-logged rather than failing the package. `langRulesOptions`
+is read only when it is an object; only string-valued entries are passed through.
 
 ### `type`
 
