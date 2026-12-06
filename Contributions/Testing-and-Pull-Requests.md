@@ -73,7 +73,7 @@ URIs, code action ranges, and cancellation against fixture files. See
 The extension folder is watched, so you can iterate quickly - but reload is where most lifecycle
 bugs surface.
 
-- [ ] Edit the JSON or DLL, save, and confirm the change appears **without a restart**.
+- [ ] Re-copy the changed package into the extensions folder and confirm the change appears **without a restart**. In-place edits are not watched, and a plugin also needs its `version` bumped before it reloads.
 - [ ] Reload the package and confirm **the UI did not duplicate**.
 - [ ] Reload several times in a row and watch for growth in memory or background processes.
 - [ ] Restart Kodo and confirm nothing is left running.

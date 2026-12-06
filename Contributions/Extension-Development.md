@@ -158,7 +158,8 @@ unzip -l ../my-theme-1.0.0.kox | head   # manifest.json must be at the root
 ```
 
 The `*` / `.` is the important part: it puts `manifest.json` at the archive root rather than
-nesting it inside a folder. Kodo does not search subdirectories.
+nesting it inside a folder. Kodo does find a nested `manifest.json` inside a `.kox` by filename, but
+root is the layout to ship - folder sources must have it at the root.
 
 Full packaging rules and the complete manifest reference: [Kodo file format](https://github.com/Kodo-IDE/Kodo/wiki/Kodo-File-Format).
 
@@ -169,7 +170,7 @@ Full packaging rules and the complete manifest reference: [Kodo file format](htt
 Real, complete packages live in two sibling repositories:
 
 - **[Kodo-Extensions](https://github.com/Kodo-IDE/Kodo-Extensions)** - the published marketplace.
-  Contains 29 shipped `.kox` files covering every type: theme packs, Legacy-only packages (Shine,
+  Contains 35 shipped `.kox` files covering every type: theme packs, Legacy-only packages (Shine,
   HolyC), LangRules packages (Python, Rust, TOML…), LSP packages, and the marketplace index files.
 - **[Kodo-Extension-Template](https://github.com/Kodo-IDE/Kodo-Extension-Template)** - small,
   deliberately minimal examples of each type, plus two example plugins and a reusable
