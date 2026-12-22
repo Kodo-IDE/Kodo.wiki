@@ -42,6 +42,11 @@ See [`externalTools`](https://github.com/Kodo-IDE/Kodo/wiki/Kodo-File-Format#ext
       "languageExtensions": ["mylang-kodo-extension"],
       "run": "mylang run {file}",
       "build": "mylang build {folder}",
+      "detect": {
+        "executables": ["mylang.exe", "mylang"],
+        "versionArgs": ["--version"],
+        "paths": ["%ProgramFiles%/MyLang/bin"]
+      },
       "resolver": {
         "kind": "github-release",
         "repo": "mylang/toolchain",
@@ -72,6 +77,7 @@ See [`externalTools`](https://github.com/Kodo-IDE/Kodo/wiki/Kodo-File-Format#ext
 | `languageExtensions` | recommended | Kodo extension **ids** this pairs with. |
 | `run` | recommended | Command to run the active file. |
 | `build` | recommended | Command to build. |
+| `detect` | optional | Auto-detection metadata for a system-installed toolchain. See [Auto-detection](#auto-detection). |
 | `resolver` | optional | How to find and download the newest release. Omit for a system-only toolchain. |
 | `fallback` | optional | A known-good version to fall back to. |
 
@@ -236,15 +242,39 @@ cannot detect a corrupted or tampered archive.
 
 ---
 
+## Auto-detection
+
+When a toolchain is not installed in Kodo's compiler folder, Kodo can find an existing system install and offer it automatically. It reads the `detect` object from the compiler index, so detection metadata stays current without an app update and still works offline from the cached index data.
+
+```json
+"detect": {
+  "id": "cmake",
+  "name": "CMake",
+  "executables": ["cmake.exe"],
+  "versionArgs": ["--version"],
+  "paths": ["%ProgramFiles%/CMake/bin", "%ProgramFiles(x86)%/CMake/bin"],
+  "multiVersion": false
+}
+```
+
+| Field | Required | Meaning |
+|---|---|---|
+| `id` | no | Id for the detected entry. Defaults to the compiler entry's `id`. |
+| `name` | no | Display name for the detected entry. Defaults to the compiler entry's `name`. |
+| `executables` | yes | Executable names to search for. An entry with an empty list is not auto-detected. |
+| `versionArgs` | no | Arguments that print the version (for example `--version` or `-version`). The version is added to the id and name when `multiVersion` is `true`. |
+| `paths` | no | Extra folders to search in addition to `PATH`. Environment variables such as `%ProgramFiles%` are expanded. |
+| `multiVersion` | no | `true` to offer every matching install as its own entry, with the version added to the id and name; `false` (default) to offer only the first match. |
+
+An entry without a `detect` object gets no auto-detection from the index. A `manual` resolver also opts the entry out of auto-detection, and users can dismiss any compiler Kodo detects.
+
+---
+
 ## User-supplied toolchains
 
 A user can always point Kodo at an executable they already have, without any index entry. This is
-recorded in a local manual-compiler registry that Kodo persists and reloads.
-
-Users can also dismiss auto-detected compilers, and Kodo auto-detects common toolchains by probing
-`PATH` for known executable names. Detection is conservative: a compiler is only offered when
-Kodo is confident about the version, and anything ambiguous is left to the user rather than
-guessed.
+recorded in a local manual-compiler registry that Kodo persists and reloads. See
+[Auto-detection](#auto-detection) for how Kodo offers existing system installs.
 
 ---
 
@@ -274,7 +304,8 @@ nothing fails loudly. Work through this in order:
 3. `fileExtensions` must include the leading dot.
 4. `languageExtensions` should list the **ids** of the Kodo language extensions this pairs with,
    so the compiler appears on the right files.
-5. Include a `fallback` unless the entry is `manual`.
+5. Add a `detect` object so Kodo can find an existing system install and offer it automatically.
+6. Include a `fallback` unless the entry is `manual`.
 
 ---
 
